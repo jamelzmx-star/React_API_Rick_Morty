@@ -2,7 +2,7 @@
   "name": "app1",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://jamelz-star.github.io/React_API_Rick_Morty",
+  "homepage": "https://jamelzmx-star.github.io/React_API_Rick_Morty",
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.1.0",
     "@fortawesome/free-brands-svg-icons": "^7.1.0",
