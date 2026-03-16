@@ -2,7 +2,7 @@
   "name": "app1",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://jamelzmx-star.github.io/React_API_Rick_Morty",
+  "homepage": "https://ManSolisM.github.io/React_API",
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.1.0",
     "@fortawesome/free-brands-svg-icons": "^7.1.0",
@@ -28,7 +28,8 @@
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+    "deploy": "gh-pages -d build",
+    "deploy:secondary": "gh-pages -d build -r https://github.com/jamelzmx-star/React_API_Rick_Morty.git"
   },
   "eslintConfig": {
     "extends": [
