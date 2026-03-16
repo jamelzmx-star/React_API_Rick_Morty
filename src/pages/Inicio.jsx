@@ -2,6 +2,7 @@ import { useState, useContext } from 'react';
 import { Link } from 'react-router-dom';
 import RickMortyBackground from '../components/RickMortyBackground';
 import Navbar from '../components/Navbar';
+import UserInfoCard from '../components/UserInfoCard';
 import { AuthContext } from '../context/AuthContext';
 
 const Inicio = () => {
@@ -41,22 +42,8 @@ const Inicio = () => {
         <div className="row justify-content-center w-100">
           <div className="col-lg-10 col-xl-8">
             
-            {/* Barra de usuario superior */}
-            {usuario && (
-              <div className="mb-4 p-3 rounded-4 d-flex justify-content-between align-items-center" style={{
-                background: 'rgba(0, 255, 65, 0.1)',
-                backdropFilter: 'blur(10px)',
-                border: '1px solid rgba(0, 255, 65, 0.3)',
-                boxShadow: '0 8px 32px rgba(0, 255, 65, 0.2)'
-              }}>
-                <div>
-                  <p className="mb-0" style={{ color: '#61dafb', fontSize: '0.9rem' }}>Bienvenido de vuelta</p>
-                  <h5 className="mb-0 fw-bold" style={{ color: '#00ff41' }}>
-                    {usuario.nombre} {usuario.apellido}
-                  </h5>
-                </div>
-              </div>
-            )}
+            {/* Tarjeta de información del usuario */}
+            {usuario && <UserInfoCard />}
 
             {/* Hero Section */}
             <div className="text-center mb-5">

@@ -34,7 +34,7 @@ let set = new Set(numeros);
 console.log(set)
  */
 
-const arreglo_nombres = ["ana", "juan", "pedro", "maria", "carmen", "ana", "juan"];
+/* const arreglo_nombres = ["ana", "juan", "pedro", "maria", "carmen", "ana", "juan"];
 
 const arreglo_numeros = [1,2,3,4,5];
 
@@ -50,4 +50,4 @@ const repetidos = (arreglo) =>{
 
 repetidos(arreglo_nombres);
 console.log("-----------------------");
-repetidos(arreglo_numeros);
+repetidos(arreglo_numeros); */

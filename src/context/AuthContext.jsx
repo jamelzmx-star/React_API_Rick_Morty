@@ -94,12 +94,86 @@ const AuthProvider = ({ children }) => {
     localStorage.removeItem('usuario');
   };
 
+  // Actualizar perfil
+  const actualizarPerfil = (datosActualizados) => {
+    try {
+      const usuariosGuardados = JSON.parse(localStorage.getItem('usuarios') || '[]');
+      
+      // Si se quiere cambiar contraseña
+      if (datosActualizados.cambiarPassword) {
+        // Buscar usuario con contraseña actual
+        const usuarioConPassword = usuariosGuardados.find(
+          u => u.id === usuario.id && u.password === datosActualizados.passwordActual
+        );
+
+        if (!usuarioConPassword) {
+          return { success: false, message: 'La contraseña actual es incorrecta' };
+        }
+      }
+
+      // Verificar si el nuevo usuario o email ya está en uso por otro usuario
+      const usuarioExiste = usuariosGuardados.find(
+        u => u.id !== usuario.id && (
+          u.usuario === datosActualizados.usuario || 
+          u.email === datosActualizados.email
+        )
+      );
+
+      if (usuarioExiste) {
+        return {
+          success: false,
+          message: usuarioExiste.usuario === datosActualizados.usuario
+            ? 'El nombre de usuario ya está en uso'
+            : 'El correo electrónico ya está registrado'
+        };
+      }
+
+      // Actualizar usuario en el array
+      const usuariosActualizados = usuariosGuardados.map(u => {
+        if (u.id === usuario.id) {
+          return {
+            ...u,
+            nombre: datosActualizados.nombre,
+            apellido: datosActualizados.apellido,
+            email: datosActualizados.email,
+            usuario: datosActualizados.usuario,
+            password: datosActualizados.cambiarPassword 
+              ? datosActualizados.passwordNueva 
+              : u.password
+          };
+        }
+        return u;
+      });
+
+      // Guardar en localStorage
+      localStorage.setItem('usuarios', JSON.stringify(usuariosActualizados));
+
+      // Actualizar usuario actual (sin password)
+      const usuarioActualizado = {
+        id: usuario.id,
+        nombre: datosActualizados.nombre,
+        apellido: datosActualizados.apellido,
+        email: datosActualizados.email,
+        usuario: datosActualizados.usuario,
+        fechaRegistro: usuario.fechaRegistro
+      };
+
+      setUsuario(usuarioActualizado);
+      localStorage.setItem('usuario', JSON.stringify(usuarioActualizado));
+
+      return { success: true, message: 'Perfil actualizado exitosamente' };
+    } catch (error) {
+      return { success: false, message: 'Error al actualizar el perfil' };
+    }
+  };
+
   const value = {
     usuario,
     cargando,
     registrar,
     login,
     logout,
+    actualizarPerfil,
     estaAutenticado: !!usuario
   };
 

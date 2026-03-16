@@ -140,7 +140,7 @@ const Navbar = () => {
                     marginTop: '10px'
                   }}
                 >
-                  <li>
+                  {/* <li>
                     <button
                       className="dropdown-item"
                       style={{ color: '#61dafb', padding: '10px 20px' }}
@@ -149,8 +149,8 @@ const Navbar = () => {
                     >
                       ✏️ Editar Perfil
                     </button>
-                  </li>
-                  <li><hr className="dropdown-divider" style={{ borderColor: 'rgba(255, 255, 255, 0.1)' }} /></li>
+                  </li> */}
+                  {/* <li><hr className="dropdown-divider" style={{ borderColor: 'rgba(255, 255, 255, 0.1)' }} /></li> */}
                   <li>
                     <button
                       onClick={cerrarSesion}
@@ -249,22 +249,7 @@ const Navbar = () => {
                   <div style={{ color: '#61dafb', padding: '10px 16px' }}>
                     👤 {usuario.nombre} {usuario.apellido}
                   </div>
-                  <button
-                    onClick={() => {
-                      cerrarSesion();
-                      setMenuAbierto(false);
-                    }}
-                    className="btn text-start"
-                    style={{
-                      background: 'rgba(255, 107, 107, 0.2)',
-                      border: 'none',
-                      color: '#ff6b6b',
-                      padding: '12px 16px',
-                      borderRadius: '10px'
-                    }}
-                  >
-                    🚪 Cerrar Sesión
-                  </button>
+                  
                 </>
               )}
             </div>
