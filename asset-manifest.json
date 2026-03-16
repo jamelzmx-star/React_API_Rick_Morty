@@ -1,0 +1,14 @@
+{
+  "files": {
+    "main.css": "/React_API_Rick_Morty/static/css/main.363a2907.css",
+    "main.js": "/React_API_Rick_Morty/static/js/main.d667d06b.js",
+    "static/media/morty.jpg": "/React_API_Rick_Morty/static/media/morty.80546a5a0e7d160907a8.jpg",
+    "index.html": "/React_API_Rick_Morty/index.html",
+    "main.363a2907.css.map": "/React_API_Rick_Morty/static/css/main.363a2907.css.map",
+    "main.d667d06b.js.map": "/React_API_Rick_Morty/static/js/main.d667d06b.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.363a2907.css",
+    "static/js/main.d667d06b.js"
+  ]
+}
